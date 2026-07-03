@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizontal Scroll Image Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gallery-wrap">
+    <img src="cart.png" id="backBtn">
+    <div class="gallery">
+      <div>
+        <span><img src="user-1.png"></span>
+        <span><img src="user-2.png"></span>
+        <span><img src="user-3.png"></span>
+      </div>
+      <div>
+        <span><img src="buy-1.jpg"></span>
+        <span><img src="buy-2.jpg"></span>
+        <span><img src="buy-3.jpg"></span>
+      </div>
+    </div>
+    <img src="category-1.jpg" id="nextBtn">
+  </div>
+ 
+  <script>
+
+    let scrollContainer = document.querySelector(".gallery");
+    let backBtn = document.getElementById("backBtn");
+    let nextBtn = document.getElementById("nextBtn");
+
+    scrollContainer.addEventListener("wheel", (evt) => {
+      evt.preventDefault();
+      scrollContainer.scrollLeft += evt.deltaY;
+      scrollContainer.style.scrollBehaviour = "auto";
+    })
+
+    nextBtn.addEventListener("click", ()=>{
+      scrollContainer.style.scrollBehaviour = "smooth";
+      scrollContainer.scrollLeft += 900;
+    });
+
+    backBtn.addEventListener("click", ()=>{
+      scrollContainer.style.scrollBehaviour = "smooth";
+      scrollContainer.scrollLeft -= 900;
+    });
+
+  </script>
+
+</body>
+</html>

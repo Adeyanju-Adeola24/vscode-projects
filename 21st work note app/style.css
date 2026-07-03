@@ -1,0 +1,8 @@
+ol{
+  counter-reset: my-counter;
+}
+li::before{
+  content: counter(my-counter);
+  counter-increment: my-counter;
+  margin-right: 10px;
+}
